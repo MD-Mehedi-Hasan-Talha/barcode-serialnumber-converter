@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Line to Comma Separated</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+
+  <div class="container mx-auto px-4 py-12 max-w-4xl">
+    
+    <!-- Header -->
+    <div class="text-center mb-10">
+      <h1 class="text-4xl font-bold text-blue-900 mb-3">
+        Line to Comma Converter
+      </h1>
+      <p class="text-blue-600 text-lg">
+        একাধিক লাইন থেকে comma separated ভ্যালু তৈরি করুন
+      </p>
+    </div>
+
+    <!-- Main Card -->
+    <div class="bg-white rounded-2xl shadow-2xl p-8 space-y-6">
+      
+      <!-- Input Section -->
+      <div>
+        <label for="input" class="block text-lg font-semibold text-blue-900 mb-3">
+          📝 New line values paste করো
+        </label>
+        <textarea 
+          id="input" 
+          placeholder="এক লাইনে একটা করে ভ্যালু লিখুন..."
+          class="w-full h-48 px-4 py-3 border-2 border-blue-200 rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-300 focus:border-blue-400 transition-all duration-200 text-gray-800 placeholder-blue-300 resize-none"
+        ></textarea>
+      </div>
+
+      <!-- Convert Button -->
+      <div class="flex justify-center">
+        <button 
+          onclick="convert()"
+          class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-4 px-12 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
+        >
+          ✨ Convert করো
+        </button>
+      </div>
+
+      <!-- Output Section -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <label for="output" class="text-lg font-semibold text-blue-900">
+            ✅ Comma separated output
+          </label>
+          <button 
+            onclick="copyToClipboard()"
+            id="copyBtn"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Copy
+          </button>
+        </div>
+        <textarea 
+          id="output" 
+          readonly
+          class="w-full h-48 px-4 py-3 border-2 border-green-200 rounded-xl bg-green-50 text-gray-800 resize-none focus:outline-none focus:ring-4 focus:ring-green-300"
+        ></textarea>
+      </div>
+
+      <!-- Value Counter -->
+      <div class="bg-gradient-to-r from-blue-100 to-indigo-100 rounded-xl p-4 border-2 border-blue-200">
+        <div class="flex items-center justify-between">
+          <span class="text-blue-900 font-semibold text-lg">📊 সিরিয়াল নাম্বার:</span>
+          <span id="valueCount" class="text-2xl font-bold text-blue-700">0</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer Info -->
+    <div class="text-center mt-8 text-blue-600 text-sm">
+      <p>💡 Tip: প্রতি লাইনে একটি করে ভ্যালু লিখুন, তারপর Convert বাটনে ক্লিক করুন</p>
+    </div>
+
+  </div>
+
+  <script>
+    function convert() {
+      const input = document.getElementById("input").value;
+
+      const values = input
+        .split("\n")              // new line দিয়ে ভাঙে
+        .map(v => v.trim())       // extra space কাটে
+        .filter(v => v !== "");   // ফাঁকা লাইন বাদ দেয়
+
+      const result = values.join(", ");  // comma যোগ করে
+
+      document.getElementById("output").value = result;
+      document.getElementById("valueCount").textContent = values.length;
+    }
+
+    function copyToClipboard() {
+      const output = document.getElementById("output");
+      output.select();
+      document.execCommand("copy");
+      
+      // Button feedback
+      const btn = document.getElementById("copyBtn");
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+        Copied!
+      `;
+      btn.classList.remove("bg-blue-600", "hover:bg-blue-700");
+      btn.classList.add("bg-green-600", "hover:bg-green-700");
+      
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.classList.remove("bg-green-600", "hover:bg-green-700");
+        btn.classList.add("bg-blue-600", "hover:bg-blue-700");
+      }, 2000);
+    }
+
+    // Enter key to convert
+    document.getElementById("input").addEventListener("keydown", function(e) {
+      if (e.ctrlKey && e.key === "Enter") {
+        convert();
+      }
+    });
+  </script>
+
+</body>
+</html>
